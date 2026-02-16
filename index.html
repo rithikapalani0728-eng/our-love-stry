@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Love Story ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            background: url('couple.jpg') no-repeat center center/cover;
+        }
+
+        .overlay {
+            background: rgba(0,0,0,0.7);
+            padding: 50px 20px;
+        }
+
+        h1 { font-size: 50px; }
+        h2 { margin-top: 40px; }
+
+        img {
+            width: 280px;
+            border-radius: 20px;
+            margin: 15px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.4);
+        }
+
+        .letter {
+            max-width: 600px;
+            margin: auto;
+            font-size: 20px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            background: pink;
+            margin: 15px;
+        }
+
+        button:hover {
+            background: red;
+            color: white;
+        }
+
+        .heart {
+            position: fixed;
+            color: red;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh); opacity: 1; }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        #proposalBox {
+            display: none;
+            background: rgba(255, 0, 100, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+
+    <h1>Happy Valentine's Day ❤️</h1>
+    <p>From the day I met you… my life changed forever ✨</p>
+
+    <h2>Our Ghibli Version 💕</h2>
+    <img src="ghibli.png">
+
+    <h2>Our Beautiful Memories 🌅</h2>
+    <img src="photo2.jpg">
+
+    <h2>Real Us ❤️</h2>
+    <img src="couple.jpg">
+
+    <h2>Just You & Me 🫶</h2>
+    <img src="mine.jpg">
+    <img src="him.jpg">
+
+    <h2>💌 My Love Letter</h2>
+    <div class="letter">
+        You are the best thing that ever happened to me.
+        Every smile of yours makes my world brighter.
+        I promise to stand by you, laugh with you,
+        and love you more every single day.
+    </div>
+
+    <h2>⏳ Days We’ve Been Together</h2>
+    <p id="daysCounter"></p>
+
+    <button onclick="showProposal()">Click for a Surprise 💍</button>
+
+    <div id="proposalBox">
+        <h2>Will you be mine forever? 💖</h2>
+        <button onclick="alert('You just made me the happiest person alive ❤️')">YES 😍</button>
+        <button onclick="alert('No option illa 😏 You are mine forever ❤️')">NO 🙈</button>
+    </div>
+
+</div>
+
+<script>
+    // CHANGE THIS DATE to your real start date
+    const startDate = new Date("2023-01-01");
+    const today = new Date();
+    const diffTime = Math.abs(today - startDate);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    document.getElementById("daysCounter").innerHTML =
+        diffDays + " days of love ❤️";
+
+    function showProposal() {
+        document.getElementById("proposalBox").style.display = "block";
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
